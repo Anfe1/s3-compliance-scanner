@@ -1,0 +1,42 @@
+# Example configuration for s3-compliance
+# Copy to config.yaml and adjust as needed.
+
+# Regions to scan. Use "all" (or --all-regions) to scan buckets in all regions.
+regions:
+  - us-east-1
+
+rules:
+  public_access_block:
+    enabled: true
+    severity: high
+  bucket_encryption:
+    enabled: true
+    severity: high
+    # If true, require aws:kms (SSE-KMS) rather than AES256/SSE-S3.
+    require_kms: false
+  versioning:
+    enabled: true
+    severity: medium
+  access_logging:
+    enabled: true
+    severity: medium
+  public_policy:
+    enabled: true
+    severity: high
+  acl_not_public:
+    enabled: true
+    severity: high
+  ssl_only:
+    enabled: true
+    severity: high
+  object_ownership:
+    enabled: true
+    severity: medium
+    # Recommended: BucketOwnerEnforced
+    required: "BucketOwnerEnforced"
+
+report:
+  # Exit non-zero (code 2) when any finding has one of these statuses.
+  fail_on: ["FAIL", "ERROR"]
+  # Show PASS findings in console output (JSON always includes all findings).
+  show_passing: false

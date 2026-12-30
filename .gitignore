@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Virtual envs
+.venv/
+venv/
+
+# Local config / reports
+config.yaml
+report.json
+s3-compliance-report.json
+*.local.yaml
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
