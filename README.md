@@ -198,7 +198,6 @@ The JSON report includes:
 - per-bucket findings and per-bucket summaries
 - a flat `findings` array for easy filtering in CI
 
-This makes it straightforward to feed into dashboards, alerts, or policy gates.
 
 ## Extending with new rules
 
@@ -216,7 +215,7 @@ pytest -q
 
 ## Limitations (intentional for this example)
 
-- Uses best-effort heuristics for some policy checks (e.g., public policy / SSL-only detection)
+- Uses best-effort for some policy checks (e.g., public policy / SSL-only detection)
 - Does not evaluate SCPs, account-level BPA, or CloudTrail data events
 - No auto-remediation (`--fix`) by default (report-only)
 
